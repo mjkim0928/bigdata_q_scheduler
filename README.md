@@ -38,7 +38,7 @@ hdfs dfs -put input_word.txt /user/<사용자명>/wordcount_input/
 
 2. Terasort잡을 위한 데이터 생성
 ```bash
-yarn jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.1.jar teragen 3000000 <생성할 위치>
+yarn jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.1.jar teragen 3000000 '/user/<사용자명>/terasort_input'
 ```
 
 ### run code

@@ -1,10 +1,8 @@
-# bigdata_q_scheduler/utils/hadoop_cmd.py
 import subprocess
 import os
 import re
 
 def get_hadoop_command(job_name, job_conf):
-    """하둡 실행 명령어를 리스트 형태로 반환"""
     hadoop_home = os.environ["HADOOP_HOME"]
     jar_path = job_conf['jar'].replace('$HADOOP_HOME', hadoop_home)
     
@@ -12,11 +10,9 @@ def get_hadoop_command(job_name, job_conf):
     return cmd
 
 def run_job_blocking(job_name, job_conf):
-    """사용자가 제공한 방식의 Blocking 실행 (최종 비교용)"""
     cmd = get_hadoop_command(job_name, job_conf)
     print(f"--- Executing {job_name} (Blocking) ---")
     try:
-        # shell=False 권장, 환경변수는 os.environ 상속
         result = subprocess.run(cmd, check=True, capture_output=True, text=True)
         print(f"{job_name} Output Snippet:", result.stdout[:200])
         return True
@@ -29,7 +25,6 @@ def run_job_blocking(job_name, job_conf):
         return False
 
 def run_job_async(job_name, job_conf):
-    """프로파일링을 위한 Non-blocking 실행"""
     cmd = get_hadoop_command(job_name, job_conf)
     print(f"--- Executing {job_name} (Async for Profiling) ---")
     try:

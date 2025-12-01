@@ -47,7 +47,7 @@ def main():
     print("Job Classification Results:", classified_jobs)
 
     print("\n=== 4. Q-Scheduler 학습 및 최적 스케줄링 도출 ===")
-    q_scheduler = QScheduler(job_names, classified_jobs)
+    q_scheduler = QScheduler(job_names, classified_jobs, profiles)
     
     q_scheduler.initialize_q_table(states=[""], actions=job_names + ["wait"])
     
