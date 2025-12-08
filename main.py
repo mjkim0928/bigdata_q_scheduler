@@ -36,7 +36,7 @@ def main():
             sys.exit(1)
 
     print("\n=== 3. 유사 잡 분류 (Classifier) ===")
-    classifier = Classifier(threshold=0.5)
+    classifier = Classifier(threshold=0.1)
     classified_jobs = {}
     
     for job in job_names:
